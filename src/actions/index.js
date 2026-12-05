@@ -31,24 +31,26 @@ export function updateAlbumToState(album) {
   };
 }
 
-// updateAlbum method is used to update album based on new values - id, title and userId
-//and this further dispatches updateAlbumToState function
+// updateAlbum method updates Redux immediately and syncs with the API in the background
 export function updateAlbum(id, title, userId) {
-  console.log(id, title, userId);
+  const updatedAlbum = {
+    id: Number(id),
+    title,
+    userId: Number(userId),
+  };
+
   return function (dispatch) {
+    dispatch(updateAlbumToState(updatedAlbum));
+
     fetch(`https://jsonplaceholder.typicode.com/albums/${id}`, {
       method: "PUT",
-      body: JSON.stringify({
-        id,
-        title,
-        userId,
-      }),
+      body: JSON.stringify(updatedAlbum),
       headers: {
         "Content-type": "application/json; charset=UTF-8",
       },
-    })
-      .then((response) => response.json())
-      .then((json) => dispatch(updateAlbumToState(json)));
+    }).catch((err) => {
+      console.error("Failed to sync album update:", err);
+    });
   };
 }
 
@@ -59,17 +61,16 @@ export function deleteAlbumInState(id) {
   };
 }
 
-// deleteAlbum method is used to delete album based on id and this further dispatches deleteAlbumInState function
+// deleteAlbum method removes the album in Redux immediately and syncs with the API
 export function deleteAlbum(id) {
   return function (dispatch) {
+    dispatch(deleteAlbumInState(id));
+
     fetch(`https://jsonplaceholder.typicode.com/albums/${id}`, {
       method: "DELETE",
-    })
-      .then((response) => response.json())
-      .then((json) => {
-        console.log("JSON", json);
-        dispatch(deleteAlbumInState(id));
-      });
+    }).catch((err) => {
+      console.error("Failed to sync album delete:", err);
+    });
   };
 }
 

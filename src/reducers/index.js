@@ -6,10 +6,11 @@ import {
   ADD_NEW_ALBUM,
 } from "../actions";
 
-//contains two variables - an array album and message variable for notification
+//contains albums array, loading flag, and message variable for notification
 const initialState = {
   albums: [],
   message: null,
+  isLoading: true,
 };
 
 export default function albumCollection(state = initialState, action) {
@@ -17,23 +18,25 @@ export default function albumCollection(state = initialState, action) {
     case ADD_ALBUMS:
       // if albums have already been loaded do not update state,
       if (state.albums.length !== 0) {
-        return state;
+        return state.isLoading ? { ...state, isLoading: false } : state;
       }
-      // if it is not loaded, add albums
+      // if it is not loaded, add albums sorted by latest ID first
       return {
         ...state,
-        albums: action.albums,
+        albums: [...action.albums].sort((a, b) => Number(b.id) - Number(a.id)),
+        isLoading: false,
       };
     case UPDATE_ALBUM:
       const updatedAlbum = state.albums.map((album) => {
-        if (album.id === action.album.id) {
+        if (Number(album.id) === Number(action.album.id)) {
           return action.album;
         }
         return album;
       });
       return {
+        ...state,
         albums: updatedAlbum,
-        message: "UPDATED SUCCESSFULLY",
+        message: "Album updated successfully",
       };
     case CLEAR_MESSAGE:
       return {
@@ -41,17 +44,17 @@ export default function albumCollection(state = initialState, action) {
         message: null,
       };
     case DELETE_ALBUM:
-      console.log(action.id);
       const newAlbum = state.albums.filter((album) => album.id !== action.id);
       return {
+        ...state,
         albums: newAlbum,
-        message: "DELETED SUCCESSFULLY",
+        message: "Album deleted successfully",
       };
     case ADD_NEW_ALBUM:
       return {
         ...state,
         albums: [action.album, ...state.albums],
-        message: "ADDED NEW ALBUM",
+        message: "Album added successfully",
       };
     default:
       return state;
