@@ -1,50 +1,65 @@
+import React, { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { useLocation } from "react-router-dom";
-import { updateAlbum, clearMessage } from "../actions";
+import { updateAlbum } from "../actions";
 
 function UpdateAlbum() {
   const location = useLocation();
+  const navigate = useNavigate();
   const dispatch = useDispatch();
-  console.log(location.state);
-  const { album } = location.state;
-  var { id, userId, title } = album;
-  console.log(id, userId, title);
-  const handleUpdate = () => {
-    dispatch(updateAlbum(id, title, userId));
-    setTimeout(() => dispatch(clearMessage()), 3000);
-  };
 
-  // handleChange method is called onChange event in input and updates the value of userId, id and title
-  const handleChange = (type, value) => {
-    if (type === "userId") {
-      userId = value;
-    } else if (type === "title") {
-      title = value;
-    }
+  const album = location.state?.album;
+
+  const [id, setId] = useState(album?.id || "");
+  const [title, setTitle] = useState(album?.title || "");
+  const [userId, setUserId] = useState(album?.userId || "");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    dispatch(updateAlbum(id, title, userId));
+    navigate("/");
   };
 
   return (
-    // contains three inputs for id, userId, title and last div for update album button
-    <div className="middle-box">
-      <div>
-        <label>USER ID : </label>
-        <input
-          name="userId"
-          placeholder={userId}
-          onChange={(e) => handleChange("userId", e.target.value)}
-        />
+    <div className="main-content">
+      <div className="middle-box">
+        <h2>Update Album</h2>
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label>ID</label>
+            <input
+              type="number"
+              value={id}
+              onChange={(e) => setId(e.target.value)}
+              required
+            />
+          </div>
+          <div className="form-group">
+            <label>Title</label>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              required
+            />
+          </div>
+          <div className="form-group">
+            <label>User ID</label>
+            <input
+              type="number"
+              value={userId}
+              onChange={(e) => setUserId(e.target.value)}
+              required
+            />
+          </div>
+          <div className="form-actions">
+            <button type="submit" className="primary-btn">Update Album</button>
+            <button type="button" className="cancel-btn" onClick={() => navigate("/")}>
+              Cancel
+            </button>
+          </div>
+        </form>
       </div>
-      <div>
-        <label>TITLE : </label>
-        <input
-          name="title"
-          placeholder={title}
-          onChange={(e) => handleChange("title", e.target.value)}
-        />
-      </div>
-      <button onClick={() => handleUpdate(id, title, userId)}>
-        UPDATE ALBUM
-      </button>
     </div>
   );
 }

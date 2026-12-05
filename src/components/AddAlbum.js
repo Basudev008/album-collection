@@ -1,47 +1,53 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { addAlbum, clearMessage } from "../actions";
+import { addAlbum } from "../actions";
 
 function AddAlbum() {
-  // useState hook is used to store local state of title and userID
   const [title, setTitle] = useState("");
   const [userId, setUserId] = useState("");
-  // useDispatch hook is used to dispatch function addAlbum
+  const navigate = useNavigate();
   const dispatch = useDispatch();
-  const addNewAlbum = (title, userId) => {
-    console.log("parameters", title, userId);
-    dispatch(addAlbum(title, userId));
-    setTimeout(() => dispatch(clearMessage()), 3000);
-  };
 
-  const handleChange = (type, value) => {
-    if (type === "userId") {
-      setUserId(value);
-    } else if (type === "title") {
-      setTitle(value);
-    }
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    dispatch(addAlbum(title, userId));
+    navigate("/");
   };
 
   return (
-    // contains three inputs for title and userId and last div contains add album button as id is auto generated
-    <div className="middle-box">
-      <div>
-        <label>USER ID:</label>
-        <input
-          name="userId"
-          placeholder={userId}
-          onChange={(e) => handleChange("userId", e.target.value)}
-        />
+    <div className="main-content">
+      <div className="middle-box">
+        <h2>Add New Album</h2>
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label>User ID</label>
+            <input
+              type="number"
+              placeholder="Enter user ID"
+              value={userId}
+              onChange={(e) => setUserId(e.target.value)}
+              required
+            />
+          </div>
+          <div className="form-group">
+            <label>Title</label>
+            <input
+              type="text"
+              placeholder="Enter album title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              required
+            />
+          </div>
+          <div className="form-actions">
+            <button type="submit" className="primary-btn">Add Album</button>
+            <button type="button" className="cancel-btn" onClick={() => navigate("/")}>
+              Cancel
+            </button>
+          </div>
+        </form>
       </div>
-      <div>
-        <label>TITLE:</label>
-        <input
-          name="title"
-          placeholder={title}
-          onChange={(e) => handleChange("title", e.target.value)}
-        />
-      </div>
-      <button onClick={() => addNewAlbum(title, userId)}>ADD ALBUM</button>
     </div>
   );
 }

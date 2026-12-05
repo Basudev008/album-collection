@@ -6,16 +6,14 @@ class Navbar extends Component {
   render() {
     return (
       <div className="navbar">
-        {/* contains three div - app title, add album button and message div which is based on conditional rendering */}
-        <div className="app-title"><Link to="/">Album-Collection</Link></div>
+        <div className="app-title">
+          <Link to="/">Album Collection</Link>
+        </div>
         <div>
           <Link to="/add-album">
-            <button>ADD ALBUM</button>
+            <button>+ Add Album</button>
           </Link>
         </div>
-        {this.props.state.message && (
-          <div className="notification">{this.props.state.message}</div>
-        )}
       </div>
     );
   }
@@ -26,4 +24,5 @@ function mapStateToProps(state) {
     state,
   };
 }
+
 export default connect(mapStateToProps)(Navbar);

@@ -1,77 +1,115 @@
-## Project Description
+# Album Collection
 
-This project is used to handle a collection of albums in which we can fetch, add, update and delete albums using api call.
-This project has utilized functionalities from redux, react-router-dom and thunk libraries.
+A React application for managing a collection of albums with full CRUD (Create, Read, Update, Delete) functionality.
 
-Hosted URL: https://main--album-collection.netlify.app/
+## Overview
 
-# Getting Started with Create React App
+This project demonstrates state management with Redux, routing with React Router, and asynchronous operations with Redux Thunk. It connects to the JSONPlaceholder API to fetch, add, update, and delete album data.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Features
 
-## Available Scripts
+- **View Albums**: Display albums in a table with ID, user ID, and title, sorted by latest ID first
+- **Pagination**: Browse pages with configurable page sizes (`10`, `20`, `50`) and item range summary
+- **Add Album**: Create new albums with title and user ID
+- **Update Album**: Modify existing album information with immediate optimistic UI updates
+- **Delete Album**: Confirm album removal through an accessible modal dialog
+- **Status Notifications**: Bottom-right toast notifications with auto-dismissal for add, update, and delete actions
 
-In the project directory, you can run:
+## Technologies Used
 
-### `npm start`
+- **React 18.2.0** - UI library
+- **Redux 4.2.0** - State management
+- **React Redux 8.0.4** - React bindings for Redux
+- **Redux Thunk 2.4.1** - Middleware for async actions
+- **React Router DOM 6.4.2** - Client-side routing
+- **Create React App** - Build tool
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Getting Started
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Prerequisites
 
-### `npm test`
+- Node.js (v14 or higher)
+- npm or yarn
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Installation
 
-### `npm run build`
+1. Clone the repository:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+git clone <repository-url>
+cd album-collection
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. Install dependencies:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm install
+```
 
-### `npm run eject`
+### Running the Application
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Start the development server:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+The app will open in your browser at [http://localhost:3000](http://localhost:3000).
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Running Tests
+
+```bash
+npm test
+```
+
+### Building for Production
+
+```bash
+npm run build
+```
+
+The build folder will contain optimized production-ready files.
+
+## Project Structure
+
+```
+src/
+├── actions/             # Redux action creators and async thunks
+├── components/          # React components and tests
+│   ├── AddAlbum.js      # Form for adding new albums
+│   ├── Album.js         # Individual album table row with update/delete actions
+│   ├── App.js           # Main app component with routing and global notification
+│   ├── ConfirmModal.js  # Accessible confirmation modal dialog for deletions
+│   ├── Home.js          # Home page displaying sorted, paginated album table
+│   ├── Home.test.js     # Unit and integration tests for sorting, pagination, modals, and notifications
+│   ├── Navbar.js        # Navigation bar with app title and add-album link
+│   ├── Notification.js  # Bottom-right toast notification component
+│   ├── Page404.js       # Fallback 404 page
+│   ├── Pagination.js    # Pagination controls and page-size selector
+│   └── UpdateAlbum.js   # Form for updating existing albums
+├── reducers/            # Redux reducers
+├── index.css            # Global styles
+└── index.js             # Entry point with Redux store configuration
+```
+
+## API Endpoints
+
+This project uses [JSONPlaceholder](https://jsonplaceholder.typicode.com/) for testing purposes:
+
+- `GET /albums` - Fetch all albums
+- `POST /albums` - Create a new album
+- `PUT /albums/:id` - Update an album
+- `DELETE /albums/:id` - Delete an album
+
+## Deployment
+
+This project is deployed on Netlify:
+
+[https://main--album-collection.netlify.app/](https://main--album-collection.netlify.app/)
 
 ## Learn More
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- [React Documentation](https://react.dev/)
+- [Redux Documentation](https://redux.js.org/)
+- [React Router Documentation](https://reactrouter.com/)
+- [Create React App Guide](https://create-react-app.dev/)

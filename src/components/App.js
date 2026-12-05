@@ -2,6 +2,7 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import Navbar from "./Navbar";
+import Notification from "./Notification";
 import Home from "./Home";
 import UpdateAlbum from "./UpdateAlbum";
 import AddAlbum from "./AddAlbum";
@@ -13,6 +14,7 @@ class App extends React.Component {
       <div className="App">
         <Router>
           <Navbar />
+          <Notification />
           <Routes>
             <Route exact path="/" element={<Home />} />
             <Route exact path="/update" element={<UpdateAlbum />} />
