@@ -2,6 +2,8 @@
 
 A React application for managing a collection of albums with full CRUD (Create, Read, Update, Delete) functionality.
 
+**Live Demo:** [https://album-collection.netlify.app/](https://album-collection.netlify.app/) (deployed on Netlify)
+
 ## Overview
 
 This project demonstrates state management with Redux, routing with React Router, and asynchronous operations with Redux Thunk. It connects to the JSONPlaceholder API to fetch, add, update, and delete album data.
@@ -100,12 +102,6 @@ This project uses [JSONPlaceholder](https://jsonplaceholder.typicode.com/) for t
 - `POST /albums` - Create a new album
 - `PUT /albums/:id` - Update an album
 - `DELETE /albums/:id` - Delete an album
-
-## Deployment
-
-This project is deployed on Netlify:
-
-[https://album-collection.netlify.app/](https://album-collection.netlify.app/)
 
 ## Learn More
 
