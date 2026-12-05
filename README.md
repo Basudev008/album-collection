@@ -105,7 +105,7 @@ This project uses [JSONPlaceholder](https://jsonplaceholder.typicode.com/) for t
 
 This project is deployed on Netlify:
 
-[https://main--album-collection.netlify.app/](https://main--album-collection.netlify.app/)
+[https://album-collection.netlify.app/](https://album-collection.netlify.app/)
 
 ## Learn More
 
